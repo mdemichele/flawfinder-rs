@@ -1,0 +1,25 @@
+[package]
+name = "flawfinder-rs"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+authors = ["David A. Wheeler (original flawfinder)", "Matthew DeMichele (Rust port)"]
+repository = "https://github.com/mdemichele/flawfinder-rs"
+description = "Rust port of flawfinder, a lexical security scanner for C/C++"
+
+[[bin]]
+name = "flawfinder"
+path = "src/main.rs"
+
+[dependencies]
+fancy-regex = "0.14"
+memchr = "2"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
