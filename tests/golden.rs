@@ -123,3 +123,13 @@ fn rejects_python_pickles() {
     assert_eq!(out.status.code(), Some(1));
     assert!(String::from_utf8_lossy(&out.stderr).contains("Python pickle"));
 }
+
+#[test]
+fn folder_scan_does_not_depend_on_thread_count() {
+    let one = run(&["--omittime", "--jobs=1", "-C", "."]);
+    let many = run(&["--omittime", "--jobs=8", "-C", "."]);
+    assert!(one.status.success());
+    let text = String::from_utf8(one.stdout).unwrap();
+    assert!(text.contains("Examining ./test.c\n") && text.contains("\n./test.c:"), "{text}");
+    assert_eq!(text, String::from_utf8(many.stdout).unwrap());
+}

@@ -1,5 +1,7 @@
 # flawfinder-rs
 
+[![CI](https://github.com/mdemichele/flawfinder-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mdemichele/flawfinder-rs/actions/workflows/ci.yml)
+
 A fast security scanner for C and C++ code. This is a Rust port of
 [**flawfinder**](https://github.com/david-a-wheeler/flawfinder) by
 [David A. Wheeler](https://dwheeler.com/), with the same options and the same results.
@@ -32,7 +34,7 @@ cargo build --release
 The command is called `flawfinder`, the same as the original. If you have both installed, whichever
 comes first in your `PATH` will run. `--version` prints the flawfinder version this port is based on.
 
-It has been tested on Linux only.
+It is tested on Linux, macOS and Windows.
 
 ## Quick start
 
@@ -194,6 +196,9 @@ python3 tools/compare.py ../flawfinder/flawfinder.py target/release/flawfinder p
 # 500 batches of randomly mangled code
 python3 tools/compare.py --fuzz 500 ../flawfinder/flawfinder.py target/release/flawfinder path/to/c/code
 ```
+
+GitHub Actions runs the tests on Linux, macOS and Windows for every push and pull request, and compares
+this port with the original on Linux.
 
 The rules in `src/rules.rs` are generated from the original. To pick up new ones:
 
